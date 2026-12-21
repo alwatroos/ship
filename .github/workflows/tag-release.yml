@@ -3,10 +3,11 @@ name: Tag release
 # One-click release. The owner runs Actions -> Tag release on `main` and picks the bump (patch by default) or an
 # exact version. The workflow checks the head of main (fmt, clippy, tests, script tests), bumps the version in
 # Cargo.toml and Cargo.lock, commits "chore(release): vX.Y.Z" to main, pushes the tag `vX.Y.Z` in the same atomic
-# push and dispatches `release.yml` on that tag, which builds, signs, notarizes and publishes the GitHub Release.
+# push. That tag push starts `release.yml`, which builds, signs, notarizes and publishes the GitHub Release.
 #
-# A push made with GITHUB_TOKEN does not start the `push: tags` trigger of release.yml (GitHub blocks recursive
-# triggers), so the tag run is started with a dispatch on the tag ref instead.
+# The commit and the tag are pushed over SSH with the deploy key from the `tag-release` environment, because the
+# `main` and `v*` rulesets let only deploy keys bypass them. That push starts `release.yml` through its tag
+# trigger alone; this workflow neither dispatches nor waits for it and prints the links to follow the run.
 #
 # Every input reaches a script through `env:` only; no expression is interpolated into a `run:` script.
 on:
@@ -35,9 +36,9 @@ jobs:
     name: tag release
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    environment: tag-release
     permissions:
-      contents: write
-      actions: write
+      contents: read
     steps:
       - name: Only on main
         env:
@@ -51,6 +52,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
+          persist-credentials: false
 
       - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
         with:
@@ -100,19 +102,30 @@ jobs:
       - name: Commit, tag and push
         env:
           NEXT: ${{ steps.next.outputs.version }}
+          DEPLOY_KEY: ${{ secrets.TAG_RELEASE_DEPLOY_KEY }}
+          GITHUB_HOST_KEY: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl
         run: |
+          key="$RUNNER_TEMP/tag-release-key"
+          hosts="$RUNNER_TEMP/tag-release-known-hosts"
+          trap 'rm -f "$key" "$hosts"' EXIT
+          if [ -z "$DEPLOY_KEY" ]; then
+            echo "::error title=Deploy key::TAG_RELEASE_DEPLOY_KEY is missing in the tag-release environment"
+            exit 1
+          fi
+          (umask 077; printf '%s\n' "$DEPLOY_KEY" >"$key")
+          echo "github.com $GITHUB_HOST_KEY" >"$hosts"
           git add Cargo.toml Cargo.lock
           git commit -m "chore(release): v$NEXT"
           git tag "v$NEXT"
-          git push --atomic origin HEAD:main "refs/tags/v$NEXT"
+          GIT_SSH_COMMAND="ssh -i $key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$hosts" \
+            git push --atomic "git@github.com:${GITHUB_REPOSITORY}.git" HEAD:main "refs/tags/v$NEXT"
 
-      - name: Dispatch Release
+      - name: Print where to follow the Release
         env:
           NEXT: ${{ steps.next.outputs.version }}
-          GH_TOKEN: ${{ github.token }}
         run: |
-          gh workflow run release.yml --repo "$GITHUB_REPOSITORY" --ref "v$NEXT"
           {
             echo "## Tag release v$NEXT"
-            echo "Release run: https://github.com/$GITHUB_REPOSITORY/actions/workflows/release.yml"
-          } >>"$GITHUB_STEP_SUMMARY"
+            echo "Tag: https://github.com/$GITHUB_REPOSITORY/releases/tag/v$NEXT"
+            echo "Release runs: https://github.com/$GITHUB_REPOSITORY/actions/workflows/release.yml"
+          } | tee -a "$GITHUB_STEP_SUMMARY"
