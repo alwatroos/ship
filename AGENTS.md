@@ -13,6 +13,10 @@ an index: the details live in the linked files under `docs/`.
 | Lint | `cargo clippy --locked --all-targets -- -D warnings` |
 | Test | `cargo test --locked` |
 | Windows lint (needs `rustup target add x86_64-pc-windows-msvc`) | `cargo clippy --target x86_64-pc-windows-msvc --all-targets -- -D warnings` |
+| Docs preview | `pip install -r requirements-docs.txt && mkdocs serve` |
+| Docs build (must pass) | `mkdocs build --strict` |
+
+A page added to `docs/` goes into `nav` in `mkdocs.yml`.
 
 Run fmt, clippy and the tests before every push. Rust 1.88 or newer is required.
 

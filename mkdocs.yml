@@ -1,0 +1,58 @@
+site_name: ship
+site_url: https://alwatroos.github.io/ship/
+repo_url: https://github.com/alwatroos/ship
+repo_name: alwatroos/ship
+edit_uri: edit/main/docs/
+
+hooks:
+  - .github/scripts/docs/mkdocs_hooks.py
+watch:
+  - README.md
+  - .github/scripts/docs
+
+validation:
+  omitted_files: warn
+  absolute_links: warn
+  unrecognized_links: warn
+  anchors: warn
+  not_found: warn
+
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.action.edit
+
+plugins:
+  - search
+
+markdown_extensions:
+  - toc:
+      permalink: true
+  - admonition
+  - tables
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+
+nav:
+  - Home: index.md
+  - Installation: installation.md
+  - Command reference: ship.md
+  - Configuration: configuration.md
+  - Forges: forges.md
+  - Claude Code: claude-code.md
+  - Troubleshooting: troubleshooting.md
+  - Releasing: releasing.md
+  - Releases: https://github.com/alwatroos/ship/releases
+  - Development:
+      - Architecture: development/architecture.md
+      - Coding style: development/coding-style.md
+      - Testing: development/testing.md
+      - Cross-platform: development/cross-platform.md
+      - CI and release: development/ci-release.md
+      - Documentation: development/documentation.md

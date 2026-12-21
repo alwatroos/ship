@@ -65,6 +65,8 @@ commands instead of running them. Run `ship --help` or `ship <command> --help` f
 
 ## Documentation
 
+The documentation is also published as a site at <https://alwatroos.github.io/ship/>.
+
 | Page | Contents |
 | ---- | -------- |
 | [Command reference](docs/ship.md) | Every command and flag, output, exit codes, size gate, worktrees, evidence |
