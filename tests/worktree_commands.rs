@@ -9,7 +9,8 @@ use common::{code, json, stderr, stdout, Sandbox};
 
 fn tree_path(sb: &Sandbox, id: &str) -> PathBuf {
     common::canonical(&sb.work)
-        .join(".agent-work/worktrees")
+        .join(".agent-work")
+        .join("worktrees")
         .join(id)
 }
 
