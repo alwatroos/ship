@@ -18,9 +18,6 @@ in repositories you list, and reports every result as `STATE:` text or JSON with
 
 ## Install
 
-No release is published yet, so the one-liners return a 404 until the first one is; until then use
-[from source](#from-source).
-
 macOS and Linux:
 
 ```sh
@@ -36,7 +33,7 @@ irm https://raw.githubusercontent.com/alwatroos/ship/main/install.ps1 | iex
 The installers verify the download against the release checksums and need no administrator rights.
 Short forms, all described in [docs/installation.md](docs/installation.md):
 
-- Pin a version: `... | sh -s -- --version 0.1.0` (Windows: `-Version 0.1.0`, or `SHIP_VERSION`)
+- Pin a version: `... | sh -s -- --version 1.0.0` (Windows: `-Version 1.0.0`, or `SHIP_VERSION`)
 - Custom directory: `--dir PATH` (Windows: `-InstallDir PATH`, or `SHIP_INSTALL_DIR`)
 - Uninstall: `--uninstall` (Windows: `-Uninstall`, or `SHIP_UNINSTALL=1`)
 
@@ -64,6 +61,8 @@ Every command takes `--json` for machine-readable output and `--dry-run` to prin
 commands instead of running them. Run `ship --help` or `ship <command> --help` for the options.
 
 ## Documentation
+
+The documentation is also published as a site at <https://alwatroos.github.io/ship/>.
 
 | Page | Contents |
 | ---- | -------- |

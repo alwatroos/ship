@@ -4,9 +4,6 @@
 x86_64 and arm64. The installers download the right archive, verify it against the release
 checksums and copy the binary into a directory under your home folder. No `sudo` is needed.
 
-> No release is published yet, so the one-liners below return a 404 until the first release
-> exists. Until then, [build from source](#from-source).
-
 ## Requirements
 
 - `git`
@@ -33,7 +30,7 @@ line to add to your shell profile.
 Flags go after `sh -s --` when you pipe the script:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/alwatroos/ship/main/install.sh | sh -s -- --version 0.1.0 --dir "$HOME/bin"
+curl -fsSL https://raw.githubusercontent.com/alwatroos/ship/main/install.sh | sh -s -- --version 1.0.0 --dir "$HOME/bin"
 ```
 
 `SHIP_INSTALL_BASE_URL` overrides the releases URL. It exists for the installer's own tests and
@@ -60,13 +57,13 @@ To pass parameters, download the script and run it:
 
 ```powershell
 irm https://raw.githubusercontent.com/alwatroos/ship/main/install.ps1 -OutFile install.ps1
-./install.ps1 -Version 0.1.0 -InstallDir "$HOME\bin"
+./install.ps1 -Version 1.0.0 -InstallDir "$HOME\bin"
 ```
 
 The environment variables work with the one-liner as well:
 
 ```powershell
-$env:SHIP_VERSION = '0.1.0'; irm https://raw.githubusercontent.com/alwatroos/ship/main/install.ps1 | iex
+$env:SHIP_VERSION = '1.0.0'; irm https://raw.githubusercontent.com/alwatroos/ship/main/install.ps1 | iex
 ```
 
 ## What gets downloaded
