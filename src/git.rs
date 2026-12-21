@@ -282,7 +282,7 @@ impl Git {
         let top = self
             .read(&["rev-parse", "--show-toplevel"])
             .with_context(|| format!("{} is not inside a git repository", self.cwd.display()))?;
-        Ok(PathBuf::from(top))
+        Ok(native(&top))
     }
 
     pub fn current_branch(&self) -> Result<String> {
@@ -762,6 +762,11 @@ fn parse_symref(ls_remote: &str) -> Option<String> {
     })
 }
 
+/// A path git reported (forward slashes on Windows) in the platform's own separators.
+fn native(reported: &str) -> PathBuf {
+    Path::new(reported).components().collect()
+}
+
 /// `git worktree list --porcelain`: blocks of `key value` lines, separated by
 /// an empty line.
 fn parse_worktrees(porcelain: &str) -> Vec<Worktree> {
@@ -770,7 +775,7 @@ fn parse_worktrees(porcelain: &str) -> Vec<Worktree> {
         let (key, value) = line.split_once(' ').unwrap_or((line, ""));
         if key == "worktree" {
             items.push(Worktree {
-                path: PathBuf::from(value),
+                path: native(value),
                 ..Worktree::default()
             });
             continue;

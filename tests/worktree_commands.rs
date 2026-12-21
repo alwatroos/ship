@@ -8,8 +8,7 @@ mod common;
 use common::{code, json, stderr, stdout, Sandbox};
 
 fn tree_path(sb: &Sandbox, id: &str) -> PathBuf {
-    fs::canonicalize(&sb.work)
-        .unwrap()
+    common::canonical(&sb.work)
         .join(".agent-work/worktrees")
         .join(id)
 }

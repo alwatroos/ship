@@ -31,6 +31,15 @@ const REPO_ENV: &[&str] = &[
 /// spawns take the read side, so they stay parallel with each other.
 static SPAWN_LOCK: RwLock<()> = RwLock::new(());
 
+/// `fs::canonicalize` without the Windows `\\?\` prefix, the form ship prints paths in.
+pub fn canonical(path: &Path) -> PathBuf {
+    let real = fs::canonicalize(path).unwrap();
+    match real.to_str().and_then(|text| text.strip_prefix(r"\\?\")) {
+        Some(plain) if !plain.starts_with("UNC\\") => PathBuf::from(plain),
+        _ => real,
+    }
+}
+
 /// Write `script` to `path` and make it executable, with no fork in between.
 pub fn write_executable(path: &Path, script: &str) {
     let _guard = SPAWN_LOCK.write().unwrap_or_else(|e| e.into_inner());
