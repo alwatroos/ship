@@ -38,7 +38,7 @@ line to add: `export PATH="$HOME/.local/bin:$PATH"` on macOS and Linux, or a
 `[Environment]::SetEnvironmentVariable('Path', ...)` command on Windows. Open a new terminal
 afterwards. See [installation](installation.md).
 
-**The installer returns 404.** No release exists at that URL. Check the version you passed, or
+**The installer returns 404.** The release or version in the URL does not exist. Check the version you passed, or
 [build from source](installation.md#from-source).
 
 **Checksum mismatch or missing checksum.** The installer stops without installing. Retry; if it
