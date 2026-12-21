@@ -98,11 +98,14 @@ fn lockfiles_and_snapshots_add_nothing() {
 fn lockfiles_under_non_ascii_and_quoted_paths_add_nothing() {
     let sb = Sandbox::new();
     branch(&sb, "feat", 1);
-    for dir in ["dir-\u{142}", "sub\"q"] {
-        std::fs::create_dir(sb.work.join(dir)).unwrap();
-    }
+    std::fs::create_dir(sb.work.join("dir-\u{142}")).unwrap();
     commit_lines(&sb, &sb.work, "dir-\u{142}/yarn.lock", 500);
-    commit_lines(&sb, &sb.work, "sub\"q/Cargo.lock", 50);
+    // `"` is not a valid Windows file name character.
+    #[cfg(unix)]
+    {
+        std::fs::create_dir(sb.work.join("sub\"q")).unwrap();
+        commit_lines(&sb, &sb.work, "sub\"q/Cargo.lock", 50);
+    }
     commit_lines(&sb, &sb.work, "\u{17c}.rs", 7);
     let out = sb.ship(&["--json", "size"]);
     assert_eq!(code(&out), 0, "{}", stderr(&out));
