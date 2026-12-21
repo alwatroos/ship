@@ -15,17 +15,19 @@ concurrency:
 jobs:
   check:
     name: check (${{ matrix.os }})
+    timeout-minutes: 30
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
     steps:
-      - uses: actions/checkout@v6
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
         with:
+          toolchain: stable
           components: rustfmt, clippy
-      - uses: Swatinem/rust-cache@v2
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       - name: Set a git identity for tests that commit
         run: |
           git config --global user.name "ship CI"
@@ -33,3 +35,39 @@ jobs:
       - run: cargo fmt --check
       - run: cargo clippy --locked --all-targets -- -D warnings
       - run: cargo test --locked
+
+  scripts-lint:
+    name: scripts-lint
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Run shellcheck on every shell script
+        run: find install.sh .github/scripts -name '*.sh' -print0 | xargs -0 shellcheck
+
+  powershell-lint:
+    name: powershell-lint
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install PSScriptAnalyzer when missing
+        run: |
+          if (-not (Get-Module -ListAvailable PSScriptAnalyzer)) {
+            Install-Module PSScriptAnalyzer -Force -Scope CurrentUser
+          }
+      - name: Analyze the PowerShell scripts
+        run: |
+          $findings = @('install.ps1', '.github/scripts/installers') |
+            ForEach-Object {
+              Invoke-ScriptAnalyzer -Path $_ -Recurse -Severity Warning, Error -ExcludeRule PSAvoidUsingWriteHost
+            }
+          $findings | Format-Table -AutoSize | Out-String | Write-Output
+          if ($findings) { throw "PSScriptAnalyzer reported $($findings.Count) finding(s)" }

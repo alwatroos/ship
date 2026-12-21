@@ -1,0 +1,75 @@
+# Tests install.sh (Linux, macOS) and install.ps1 (Windows PowerShell 5.1 and 7)
+# against a fake release: a locally built debug binary is packaged with the real
+# release scripts and served over HTTP, and the installers are pointed at it with
+# SHIP_INSTALL_BASE_URL. Scenarios: latest, pinned version, checksum mismatch, uninstall.
+name: Installers
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: installers-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  installers:
+    name: installers (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15, windows-2025]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
+        with:
+          toolchain: stable
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - run: cargo build --locked
+      - name: Build the fake release trees
+        run: |
+          set -eu
+          # install.sh always asks for the musl build on Linux; name the fake archive to match.
+          target="$(rustc -vV | sed -n 's/^host: //p' | sed 's/-linux-gnu$/-linux-musl/')"
+          binary=target/debug/ship
+          if [ "$RUNNER_OS" = "Windows" ]; then binary=target/debug/ship.exe; fi
+          fake=.github/scripts/installers/fake-release.sh
+          root="$RUNNER_TEMP/fake-release"
+          bash "$fake" "$root/good" "$binary" "$target" latest
+          bash "$fake" "$root/pinned" "$binary" "$target" 1.2.3
+          bash "$fake" "$root/bad" "$binary" "$target" latest tamper
+          echo "FAKE_ROOT=$root" >> "$GITHUB_ENV"
+      - name: Serve the fake release
+        run: |
+          set -eu
+          py=python3
+          if [ "$RUNNER_OS" = "Windows" ]; then py=python; fi
+          "$py" -m http.server 8765 --bind 127.0.0.1 --directory "$FAKE_ROOT" >/dev/null 2>&1 &
+          for _ in $(seq 1 30); do
+            if curl -fs -o /dev/null http://127.0.0.1:8765/; then exit 0; fi
+            sleep 1
+          done
+          echo "::error title=Fake release server::did not start within 30 seconds"
+          exit 1
+      - name: install.sh scenarios
+        if: runner.os != 'Windows'
+        run: sh .github/scripts/installers/test-install-sh.sh http://127.0.0.1:8765
+      - name: install.ps1 scenarios (Windows PowerShell 5.1)
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: .\.github\scripts\installers\test-install-ps1.ps1 -Base http://127.0.0.1:8765
+      - name: install.ps1 scenarios (PowerShell 7)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: .\.github\scripts\installers\test-install-ps1.ps1 -Base http://127.0.0.1:8765
