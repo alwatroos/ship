@@ -1,0 +1,14 @@
+diff --git a/src/a.rs b/src/a.rs
+index 111..222 100644
+--- a/src/a.rs
++++ b/src/a.rs
+@@ -1 +1 @@
+-old
++new
+diff --git a/src/new.rs b/src/new.rs
+new file mode 100644
+index 000..333
+--- /dev/null
++++ b/src/new.rs
+@@ -0,0 +1 @@
++hi

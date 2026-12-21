@@ -1,0 +1,84 @@
+{
+  "data": {
+    "repository": {
+      "pullRequest": {
+        "reviewThreads": {
+          "pageInfo": {
+            "hasNextPage": false,
+            "endCursor": null
+          },
+          "nodes": [
+            {
+              "id": "PRRT_1",
+              "isResolved": false,
+              "path": "src/a.rs",
+              "line": 12,
+              "originalLine": 12,
+              "diffSide": "RIGHT",
+              "comments": {
+                "nodes": [
+                  {
+                    "id": "PRRC_7001",
+                    "databaseId": 7001,
+                    "body": "nit: rename",
+                    "createdAt": "2026-10-02T12:00:00Z",
+                    "author": {
+                      "login": "carol"
+                    },
+                    "path": "src/a.rs",
+                    "line": 12,
+                    "originalLine": 12,
+                    "diffSide": "RIGHT",
+                    "replyTo": null
+                  },
+                  {
+                    "id": "PRRC_7002",
+                    "databaseId": 7002,
+                    "body": "done",
+                    "createdAt": "2026-10-02T12:00:00Z",
+                    "author": {
+                      "login": "carol"
+                    },
+                    "path": "src/a.rs",
+                    "line": 12,
+                    "originalLine": 12,
+                    "diffSide": "RIGHT",
+                    "replyTo": {
+                      "databaseId": 7001
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "PRRT_2",
+              "isResolved": true,
+              "path": "src/b.rs",
+              "line": 3,
+              "originalLine": 3,
+              "diffSide": "RIGHT",
+              "comments": {
+                "nodes": [
+                  {
+                    "id": "PRRC_7003",
+                    "databaseId": 7003,
+                    "body": "old issue",
+                    "createdAt": "2026-10-02T12:00:00Z",
+                    "author": {
+                      "login": "carol"
+                    },
+                    "path": "src/b.rs",
+                    "line": 3,
+                    "originalLine": 3,
+                    "diffSide": "RIGHT",
+                    "replyTo": null
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

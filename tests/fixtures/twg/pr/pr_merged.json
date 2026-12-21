@@ -1,0 +1,37 @@
+{
+  "type": "pullrequest",
+  "_commits": [{"type": "commit", "hash": "aaaaaaaaaaaa1111111111111111111111111111"}],
+  "id": 9,
+  "title": "Add thing",
+  "description": "Body text",
+  "state": "MERGED",
+  "draft": false,
+  "author": {
+    "display_name": "Alice A",
+    "nickname": "alice",
+    "account_id": "000000:0000-1",
+    "uuid": "{0000-1}",
+    "type": "user"
+  },
+  "source": {
+    "branch": {
+      "name": "feat"
+    },
+    "commit": {
+      "hash": "aaaaaaaaaaaa"
+    }
+  },
+  "destination": {
+    "branch": {
+      "name": "main"
+    }
+  },
+  "created_on": "2026-10-01T10:00:00+00:00",
+  "updated_on": "2026-10-02T10:00:00+00:00",
+  "participants": [],
+  "links": {
+    "html": {
+      "href": "https://bitbucket.org/team/app/pull-requests/9"
+    }
+  }
+}

@@ -1,0 +1,489 @@
+{
+  "apiVersion": "v2",
+  "command": "jira.workitem.get",
+  "request": {
+    "issueIdOrKey": "APP-1",
+    "site": "team.atlassian.net",
+    "comments": true
+  },
+  "data": [
+    {
+      "expand": "renderedFields,names,schema,operations,editmeta,changelog,versionedRepresentations",
+      "id": "10001",
+      "self": "https://api.atlassian.com/ex/jira/00000000-0000-4000-8000-00000000000e/rest/api/3/issue/10001",
+      "key": "APP-1",
+      "issuetype": {
+        "self": "https://api.atlassian.com/ex/jira/00000000-0000-4000-8000-00000000000e/rest/api/3/issuetype/3",
+        "id": "3",
+        "description": "Example text",
+        "name": "Task",
+        "subtask": false,
+        "avatarId": 11018,
+        "hierarchyLevel": 0
+      },
+      "parent": {
+        "id": "1364079",
+        "key": "APP-1454",
+        "self": "https://api.atlassian.com/ex/jira/00000000-0000-4000-8000-00000000000e/rest/api/3/issue/1364079",
+        "fields": {
+          "summary": "Example summary",
+          "status": {
+            "self": "https://api.atlassian.com/ex/jira/00000000-0000-4000-8000-00000000000e/rest/api/3/status/3",
+            "description": "Example text",
+            "name": "In Progress",
+            "id": "3",
+            "statusCategory": {
+              "self": "https://api.atlassian.com/ex/jira/00000000-0000-4000-8000-00000000000e/rest/api/3/statuscategory/4",
+              "id": 4,
+              "key": "indeterminate",
+              "colorName": "yellow",
+              "name": "In Progress"
+            }
+          },
+          "priority": {
+            "self": "https://api.atlassian.com/ex/jira/00000000-0000-4000-8000-00000000000e/rest/api/3/priority/10203",
+            "name": "Major",
+            "id": "10203"
+          },
+          "issuetype": {
+            "self": "https://api.atlassian.com/ex/jira/00000000-0000-4000-8000-00000000000e/rest/api/3/issuetype/6",
+            "id": "6",
+            "description": "Example text",
+            "name": "Epic",
+            "subtask": false,
+            "avatarId": 11007,
+            "hierarchyLevel": 1
+          }
+        }
+      },
+      "components": [],
+      "project": {
+        "self": "https://api.atlassian.com/ex/jira/00000000-0000-4000-8000-00000000000e/rest/api/3/project/18785",
+        "id": "18785",
+        "key": "APP",
+        "name": "Example project",
+        "projectTypeKey": "software",
+        "simplified": false
+      },
+      "description": {
+        "type": "doc",
+        "version": 1,
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Example text"
+              },
+              {
+                "type": "text",
+                "text": "Example text",
+                "marks": [
+                  {
+                    "type": "code"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": "Example text"
+              }
+            ],
+            "attrs": {
+              "localId": "00000000000f"
+            }
+          },
+          {
+            "type": "table",
+            "attrs": {
+              "isNumberColumnEnabled": false,
+              "layout": "default",
+              "localId": "00000000-0000-4000-8000-000000000010"
+            },
+            "content": [
+              {
+                "type": "tableRow",
+                "attrs": {
+                  "localId": "000000000011"
+                },
+                "content": [
+                  {
+                    "type": "tableHeader",
+                    "attrs": {
+                      "localId": "000000000012"
+                    },
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Example text"
+                          }
+                        ],
+                        "attrs": {
+                          "localId": "000000000013"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableHeader",
+                    "attrs": {
+                      "localId": "000000000014"
+                    },
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Example text"
+                          }
+                        ],
+                        "attrs": {
+                          "localId": "000000000015"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableRow",
+                "attrs": {
+                  "localId": "000000000016"
+                },
+                "content": [
+                  {
+                    "type": "tableCell",
+                    "attrs": {
+                      "localId": "000000000017"
+                    },
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Example text"
+                          }
+                        ],
+                        "attrs": {
+                          "localId": "000000000018"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableCell",
+                    "attrs": {
+                      "localId": "000000000019"
+                    },
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Example text",
+                            "marks": [
+                              {
+                                "type": "code"
+                              }
+                            ]
+                          }
+                        ],
+                        "attrs": {
+                          "localId": "00000000001a"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "tableRow",
+                "attrs": {
+                  "localId": "00000000001b"
+                },
+                "content": [
+                  {
+                    "type": "tableCell",
+                    "attrs": {
+                      "localId": "00000000001c"
+                    },
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Example text"
+                          }
+                        ],
+                        "attrs": {
+                          "localId": "00000000001d"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "tableCell",
+                    "attrs": {
+                      "localId": "00000000001e"
+                    },
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Example text",
+                            "marks": [
+                              {
+                                "type": "code"
+                              }
+                            ]
+                          }
+                        ],
+                        "attrs": {
+                          "localId": "00000000001f"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Example text",
+                "marks": [
+                  {
+                    "type": "strong"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": "Example text"
+              },
+              {
+                "type": "text",
+                "text": "Example text",
+                "marks": [
+                  {
+                    "type": "code"
+                  }
+                ]
+              }
+            ],
+            "attrs": {
+              "localId": "000000000020"
+            }
+          }
+        ]
+      },
+      "fixVersions": [],
+      "statusCategory": {
+        "self": "https://api.atlassian.com/ex/jira/00000000-0000-4000-8000-00000000000e/rest/api/3/statuscategory/4",
+        "id": 4,
+        "key": "indeterminate",
+        "colorName": "yellow",
+        "name": "In Progress"
+      },
+      "resolution": null,
+      "timetracking": {},
+      "attachment": [],
+      "resolutiondate": null,
+      "summary": "Example summary",
+      "watches": {
+        "self": "https://api.atlassian.com/ex/jira/00000000-0000-4000-8000-00000000000e/rest/api/3/issue/APP-1/watchers",
+        "watchCount": 1,
+        "isWatching": true
+      },
+      "creator": {
+        "self": "https://api.atlassian.com/ex/jira/00000000-0000-4000-8000-00000000000e/rest/api/3/user?accountId=000000%3A00000000-0000-4000-8000-000000000007",
+        "accountId": "000000:00000000-0000-4000-8000-000000000002",
+        "emailAddress": "user@example.com",
+        "displayName": "Person 1",
+        "active": true,
+        "timeZone": "UTC",
+        "accountType": "atlassian"
+      },
+      "subtasks": [],
+      "created": "2026-10-28T13:55:16.448+0000",
+      "reporter": {
+        "self": "https://api.atlassian.com/ex/jira/00000000-0000-4000-8000-00000000000e/rest/api/3/user?accountId=000000%3A00000000-0000-4000-8000-000000000007",
+        "accountId": "000000:00000000-0000-4000-8000-000000000002",
+        "emailAddress": "user@example.com",
+        "displayName": "Person 1",
+        "active": true,
+        "timeZone": "UTC",
+        "accountType": "atlassian"
+      },
+      "priority": {
+        "self": "https://api.atlassian.com/ex/jira/00000000-0000-4000-8000-00000000000e/rest/api/3/priority/10101",
+        "name": "To Triage",
+        "id": "10101"
+      },
+      "labels": [],
+      "duedate": null,
+      "votes": {
+        "self": "https://api.atlassian.com/ex/jira/00000000-0000-4000-8000-00000000000e/rest/api/3/issue/APP-1/votes",
+        "votes": 0,
+        "hasVoted": false
+      },
+      "issuelinks": [
+        {
+          "id": "224101",
+          "self": "https://api.atlassian.com/ex/jira/00000000-0000-4000-8000-00000000000e/rest/api/3/issueLink/224101",
+          "type": {
+            "id": "10000",
+            "name": "Blocks",
+            "inward": "is blocked by",
+            "outward": "blocks",
+            "self": "https://api.atlassian.com/ex/jira/00000000-0000-4000-8000-00000000000e/rest/api/3/issueLinkType/10000"
+          },
+          "outwardIssue": {
+            "id": "1361946",
+            "key": "APP-1389",
+            "self": "https://api.atlassian.com/ex/jira/00000000-0000-4000-8000-00000000000e/rest/api/3/issue/1361946",
+            "fields": {
+              "summary": "Example summary",
+              "status": {
+                "self": "https://api.atlassian.com/ex/jira/00000000-0000-4000-8000-00000000000e/rest/api/3/status/3",
+                "description": "Example text",
+                "name": "In Progress",
+                "id": "3",
+                "statusCategory": {
+                  "self": "https://api.atlassian.com/ex/jira/00000000-0000-4000-8000-00000000000e/rest/api/3/statuscategory/4",
+                  "id": 4,
+                  "key": "indeterminate",
+                  "colorName": "yellow",
+                  "name": "In Progress"
+                }
+              },
+              "priority": {
+                "self": "https://api.atlassian.com/ex/jira/00000000-0000-4000-8000-00000000000e/rest/api/3/priority/10203",
+                "name": "Major",
+                "id": "10203"
+              },
+              "issuetype": {
+                "self": "https://api.atlassian.com/ex/jira/00000000-0000-4000-8000-00000000000e/rest/api/3/issuetype/3",
+                "id": "3",
+                "description": "Example text",
+                "name": "Task",
+                "subtask": false,
+                "avatarId": 11018,
+                "hierarchyLevel": 0
+              }
+            }
+          }
+        }
+      ],
+      "comment": {
+        "comments": [],
+        "self": "https://api.atlassian.com/ex/jira/00000000-0000-4000-8000-00000000000e/rest/api/3/issue/10001/comment",
+        "maxResults": 0,
+        "total": 0,
+        "startAt": 0
+      },
+      "worklog": {
+        "startAt": 0,
+        "maxResults": 20,
+        "total": 0,
+        "worklogs": []
+      },
+      "assignee": {
+        "self": "https://api.atlassian.com/ex/jira/00000000-0000-4000-8000-00000000000e/rest/api/3/user?accountId=000000%3A00000000-0000-4000-8000-000000000007",
+        "accountId": "000000:00000000-0000-4000-8000-000000000002",
+        "emailAddress": "user@example.com",
+        "displayName": "Person 1",
+        "active": true,
+        "timeZone": "UTC",
+        "accountType": "atlassian"
+      },
+      "updated": "2026-10-28T14:55:39.869+0000",
+      "status": {
+        "self": "https://api.atlassian.com/ex/jira/00000000-0000-4000-8000-00000000000e/rest/api/3/status/15601",
+        "description": "Example text",
+        "name": "In Review",
+        "id": "15601",
+        "statusCategory": {
+          "self": "https://api.atlassian.com/ex/jira/00000000-0000-4000-8000-00000000000e/rest/api/3/statuscategory/4",
+          "id": 4,
+          "key": "indeterminate",
+          "colorName": "yellow",
+          "name": "In Progress"
+        }
+      },
+      "url": "https://team.atlassian.net/browse/APP-1",
+      "comments": [
+        {
+          "id": "5001",
+          "author": {
+            "accountId": "000000:00000000-0000-4000-8000-000000000002",
+            "displayName": "Person 2"
+          },
+          "created": "2026-10-28T14:00:00.000+0000",
+          "body": {
+            "type": "doc",
+            "version": 1,
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Example text"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "resourceClass": "entity",
+    "sourceMode": "native",
+    "resourceType": "jira.workitem",
+    "backend": "agg",
+    "meta": {
+      "resourceClass": "entity",
+      "sourceMode": "rest",
+      "apiVersion": "rest-v3",
+      "resourceType": "jira.workitem"
+    },
+    "acquisition": {
+      "requested": 1,
+      "returned": 1,
+      "succeeded": 1,
+      "failed": 0,
+      "omitted": 0,
+      "truncated": 0
+    },
+    "evidence": {
+      "provenance": {
+        "source": "teamwork-graph"
+      },
+      "coverage": {
+        "status": "complete",
+        "covered": [
+          "APP-1"
+        ]
+      },
+      "truncation": {
+        "truncated": false
+      }
+    }
+  }
+}

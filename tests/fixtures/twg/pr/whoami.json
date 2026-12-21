@@ -1,0 +1,10 @@
+{
+  "apiVersion": "v2",
+  "command": "user.get",
+  "data": {
+    "accountId": "000000:0000-7",
+    "name": "Me Myself",
+    "nickname": "me",
+    "email": "user@example.com"
+  }
+}

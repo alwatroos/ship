@@ -1,0 +1,44 @@
+{
+  "apiVersion": "v2",
+  "command": "jira.workitem.query",
+  "data": {
+    "issues": [
+      {
+        "id": "1",
+        "key": "APP-1",
+        "url": "https://team.atlassian.net/browse/APP-1",
+        "summary": "Example summary",
+        "status": {
+          "id": "1",
+          "name": "In Review"
+        },
+        "issueType": {
+          "id": "3",
+          "name": "Task"
+        },
+        "assignee": {
+          "accountId": "000000:x",
+          "displayName": "Person 1"
+        }
+      },
+      {
+        "id": "1",
+        "key": "APP-2",
+        "url": "https://team.atlassian.net/browse/APP-2",
+        "summary": "Example summary",
+        "status": {
+          "id": "1",
+          "name": "In Progress"
+        },
+        "issueType": {
+          "id": "3",
+          "name": "Task"
+        },
+        "assignee": {
+          "accountId": "000000:x",
+          "displayName": "Person 1"
+        }
+      }
+    ]
+  }
+}

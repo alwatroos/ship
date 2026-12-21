@@ -1,0 +1,52 @@
+{
+  "apiVersion": "v2",
+  "command": "jira.workitem.link.query",
+  "data": [
+    {
+      "id": "224101",
+      "self": "https://api.atlassian.com/ex/jira/00000000-0000-4000-8000-00000000000e/rest/api/3/issueLink/224101",
+      "type": {
+        "id": "10000",
+        "name": "Blocks",
+        "inward": "is blocked by",
+        "outward": "blocks",
+        "self": "https://api.atlassian.com/ex/jira/00000000-0000-4000-8000-00000000000e/rest/api/3/issueLinkType/10000"
+      },
+      "outwardIssue": {
+        "id": "1361946",
+        "key": "APP-1389",
+        "self": "https://api.atlassian.com/ex/jira/00000000-0000-4000-8000-00000000000e/rest/api/3/issue/1361946",
+        "fields": {
+          "summary": "Example summary",
+          "status": {
+            "self": "https://api.atlassian.com/ex/jira/00000000-0000-4000-8000-00000000000e/rest/api/3/status/3",
+            "description": "Example text",
+            "name": "In Progress",
+            "id": "3",
+            "statusCategory": {
+              "self": "https://api.atlassian.com/ex/jira/00000000-0000-4000-8000-00000000000e/rest/api/3/statuscategory/4",
+              "id": 4,
+              "key": "indeterminate",
+              "colorName": "yellow",
+              "name": "In Progress"
+            }
+          },
+          "priority": {
+            "self": "https://api.atlassian.com/ex/jira/00000000-0000-4000-8000-00000000000e/rest/api/3/priority/10203",
+            "name": "Major",
+            "id": "10203"
+          },
+          "issuetype": {
+            "self": "https://api.atlassian.com/ex/jira/00000000-0000-4000-8000-00000000000e/rest/api/3/issuetype/3",
+            "id": "3",
+            "description": "Example text",
+            "name": "Task",
+            "subtask": false,
+            "avatarId": 11018,
+            "hierarchyLevel": 0
+          }
+        }
+      }
+    }
+  ]
+}

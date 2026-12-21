@@ -1,0 +1,338 @@
+[
+  {
+    "uuid": "{00000000-0000-4000-8000-000000000008}",
+    "pipeline_request_uuid": "{00000000-0000-4000-8000-000000000008}",
+    "repository": {
+      "type": "repository",
+      "full_name": "team/app",
+      "links": {
+        "self": {
+          "href": "https://api.bitbucket.org/2.0/repositories/team/app"
+        },
+        "html": {
+          "href": "https://bitbucket.org/team/app"
+        },
+        "avatar": {
+          "href": "https://bytebucket.org/ravatar/%7B00000000-0000-4000-8000-000000000004%7D?ts=default"
+        }
+      },
+      "name": "app",
+      "uuid": "{00000000-0000-4000-8000-000000000004}"
+    },
+    "state": {
+      "name": "COMPLETED",
+      "type": "pipeline_state_completed",
+      "result": {
+        "name": "SUCCESSFUL",
+        "type": "pipeline_state_completed_successful"
+      }
+    },
+    "build_number": 10668,
+    "creator": {
+      "display_name": "Person 2",
+      "links": {
+        "self": {
+          "href": "https://api.bitbucket.org/2.0/users/%7B00000000-0000-4000-8000-000000000009%7D"
+        },
+        "avatar": {
+          "href": "https://secure.gravatar.com/avatar/00000000000000000000000000000000?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FXX-1.png"
+        },
+        "html": {
+          "href": "https://bitbucket.org/%7B00000000-0000-4000-8000-000000000009%7D/"
+        }
+      },
+      "type": "user",
+      "uuid": "{00000000-0000-4000-8000-000000000009}",
+      "account_id": "000000:00000000-0000-4000-8000-000000000004",
+      "nickname": "Person 4"
+    },
+    "created_on": "2026-10-28T17:02:25.674328592Z",
+    "completed_on": "2026-10-28T17:07:20.192549665Z",
+    "target": {
+      "selector": {
+        "type": "custom",
+        "pattern": "Example text",
+        "imported_from": {
+          "repo_uuid": "{00000000-0000-4000-8000-00000000000a}",
+          "revision": "0000000000000000000000000000000000000004",
+          "custom_file_path": "Example text",
+          "pipelineName": "Example text"
+        }
+      },
+      "commit": {
+        "hash": "0000000000000000000000000000000000000005",
+        "links": {
+          "self": {
+            "href": "https://api.bitbucket.org/2.0/repositories/team/app/commit/0000000000000000000000000000000000000005"
+          },
+          "html": {
+            "href": "https://bitbucket.org/team/app/commits/0000000000000000000000000000000000000005"
+          }
+        },
+        "type": "commit"
+      },
+      "source": "feature/example",
+      "destination": "main",
+      "destination_commit": {
+        "hash": "000000000001",
+        "links": {
+          "self": {
+            "href": "https://api.bitbucket.org/2.0/repositories/team/app/commit/000000000001"
+          },
+          "html": {
+            "href": "https://bitbucket.org/team/app/commits/000000000001"
+          }
+        },
+        "type": "commit"
+      },
+      "pullrequest": {
+        "type": "pullrequest",
+        "id": 1051,
+        "title": "Example title",
+        "draft": false,
+        "links": {
+          "self": {
+            "href": "https://api.bitbucket.org/2.0/repositories/team/app/pullrequests/1051"
+          },
+          "html": {
+            "href": "https://bitbucket.org/team/app/pull-requests/1051"
+          }
+        },
+        "queued": false
+      },
+      "type": "pipeline_pullrequest_target"
+    },
+    "trigger": {
+      "name": "PULLREQUEST_UPDATED",
+      "type": "pipeline_trigger_pullrequest_updated"
+    },
+    "run_number": 1,
+    "run_creation_date": "2026-10-28T17:02:25.681944841Z",
+    "duration_in_seconds": 261,
+    "build_seconds_used": 260,
+    "first_successful": false,
+    "expired": false,
+    "links": {
+      "self": {
+        "href": "https://api.bitbucket.org/2.0/repositories/%7B00000000-0000-4000-8000-00000000000b%7D/%7B00000000-0000-4000-8000-000000000004%7D/pipelines/%7B00000000-0000-4000-8000-000000000008%7D"
+      },
+      "steps": {
+        "href": "https://api.bitbucket.org/2.0/repositories/%7B00000000-0000-4000-8000-00000000000b%7D/%7B00000000-0000-4000-8000-000000000004%7D/pipelines/%7B00000000-0000-4000-8000-000000000008%7D/steps"
+      }
+    },
+    "has_variables": false,
+    "labels": {},
+    "type": "pipeline",
+    "_repo": "app"
+  },
+  {
+    "uuid": "{00000000-0000-4000-8000-00000000000c}",
+    "pipeline_request_uuid": "{00000000-0000-4000-8000-00000000000c}",
+    "repository": {
+      "type": "repository",
+      "full_name": "team/app",
+      "links": {
+        "self": {
+          "href": "https://api.bitbucket.org/2.0/repositories/team/app"
+        },
+        "html": {
+          "href": "https://bitbucket.org/team/app"
+        },
+        "avatar": {
+          "href": "https://bytebucket.org/ravatar/%7B00000000-0000-4000-8000-000000000004%7D?ts=default"
+        }
+      },
+      "name": "app",
+      "uuid": "{00000000-0000-4000-8000-000000000004}"
+    },
+    "state": {
+      "name": "IN_PROGRESS",
+      "type": "pipeline_state_in_progress",
+      "stage": {
+        "name": "RUNNING",
+        "type": "pipeline_state_in_progress_running"
+      }
+    },
+    "build_number": 10667,
+    "creator": {
+      "display_name": "Person 2",
+      "links": {
+        "self": {
+          "href": "https://api.bitbucket.org/2.0/users/%7B00000000-0000-4000-8000-000000000009%7D"
+        },
+        "avatar": {
+          "href": "https://secure.gravatar.com/avatar/00000000000000000000000000000000?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FXX-1.png"
+        },
+        "html": {
+          "href": "https://bitbucket.org/%7B00000000-0000-4000-8000-000000000009%7D/"
+        }
+      },
+      "type": "user",
+      "uuid": "{00000000-0000-4000-8000-000000000009}",
+      "account_id": "000000:00000000-0000-4000-8000-000000000004",
+      "nickname": "Person 4"
+    },
+    "created_on": "2026-10-28T17:02:24.97272947Z",
+    "target": {
+      "selector": {
+        "type": "pull-requests",
+        "pattern": "Example text"
+      },
+      "commit": {
+        "hash": "0000000000000000000000000000000000000005",
+        "links": {
+          "self": {
+            "href": "https://api.bitbucket.org/2.0/repositories/team/app/commit/0000000000000000000000000000000000000005"
+          },
+          "html": {
+            "href": "https://bitbucket.org/team/app/commits/0000000000000000000000000000000000000005"
+          }
+        },
+        "type": "commit"
+      },
+      "source": "feature/example",
+      "destination": "main",
+      "destination_commit": {
+        "hash": "000000000001",
+        "links": {
+          "self": {
+            "href": "https://api.bitbucket.org/2.0/repositories/team/app/commit/000000000001"
+          },
+          "html": {
+            "href": "https://bitbucket.org/team/app/commits/000000000001"
+          }
+        },
+        "type": "commit"
+      },
+      "pullrequest": {
+        "type": "pullrequest",
+        "id": 1051,
+        "title": "Example title",
+        "draft": false,
+        "links": {
+          "self": {
+            "href": "https://api.bitbucket.org/2.0/repositories/team/app/pullrequests/1051"
+          },
+          "html": {
+            "href": "https://bitbucket.org/team/app/pull-requests/1051"
+          }
+        },
+        "queued": false
+      },
+      "type": "pipeline_pullrequest_target"
+    },
+    "trigger": {
+      "name": "PUSH",
+      "type": "pipeline_trigger_push"
+    },
+    "run_number": 1,
+    "run_creation_date": "2026-10-28T17:02:24.978629788Z",
+    "duration_in_seconds": 623,
+    "build_seconds_used": 621,
+    "first_successful": false,
+    "expired": false,
+    "links": {
+      "self": {
+        "href": "/rest/1.0/accounts/%7B00000000-0000-4000-8000-00000000000b%7D/repositories/%7B00000000-0000-4000-8000-000000000004%7D/pipelines/%7B00000000-0000-4000-8000-00000000000c%7D"
+      },
+      "steps": {
+        "href": "/rest/1.0/accounts/%7B00000000-0000-4000-8000-00000000000b%7D/repositories/%7B00000000-0000-4000-8000-000000000004%7D/pipelines/%7B00000000-0000-4000-8000-00000000000c%7D/steps"
+      }
+    },
+    "has_variables": false,
+    "labels": {},
+    "type": "pipeline",
+    "_repo": "app"
+  },
+  {
+    "uuid": "{00000000-0000-4000-8000-00000000000d}",
+    "pipeline_request_uuid": "{00000000-0000-4000-8000-00000000000d}",
+    "repository": {
+      "type": "repository",
+      "full_name": "team/app",
+      "links": {
+        "self": {
+          "href": "https://api.bitbucket.org/2.0/repositories/team/app"
+        },
+        "html": {
+          "href": "https://bitbucket.org/team/app"
+        },
+        "avatar": {
+          "href": "https://bytebucket.org/ravatar/%7B00000000-0000-4000-8000-000000000004%7D?ts=default"
+        }
+      },
+      "name": "app",
+      "uuid": "{00000000-0000-4000-8000-000000000004}"
+    },
+    "state": {
+      "name": "IN_PROGRESS",
+      "type": "pipeline_state_in_progress",
+      "stage": {
+        "name": "RUNNING",
+        "type": "pipeline_state_in_progress_running"
+      }
+    },
+    "build_number": 10666,
+    "creator": {
+      "display_name": "Person 2",
+      "links": {
+        "self": {
+          "href": "https://api.bitbucket.org/2.0/users/%7B00000000-0000-4000-8000-000000000009%7D"
+        },
+        "avatar": {
+          "href": "https://secure.gravatar.com/avatar/00000000000000000000000000000000?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FXX-1.png"
+        },
+        "html": {
+          "href": "https://bitbucket.org/%7B00000000-0000-4000-8000-000000000009%7D/"
+        }
+      },
+      "type": "user",
+      "uuid": "{00000000-0000-4000-8000-000000000009}",
+      "account_id": "000000:00000000-0000-4000-8000-000000000004",
+      "nickname": "Person 4"
+    },
+    "created_on": "2026-10-28T17:02:24.735758306Z",
+    "target": {
+      "selector": {
+        "type": "default"
+      },
+      "commit": {
+        "hash": "0000000000000000000000000000000000000005",
+        "links": {
+          "self": {
+            "href": "https://api.bitbucket.org/2.0/repositories/team/app/commit/0000000000000000000000000000000000000005"
+          },
+          "html": {
+            "href": "https://bitbucket.org/team/app/commits/0000000000000000000000000000000000000005"
+          }
+        },
+        "type": "commit"
+      },
+      "ref_type": "branch",
+      "ref_name": "APP-2203-example",
+      "type": "pipeline_ref_target"
+    },
+    "trigger": {
+      "name": "PUSH",
+      "type": "pipeline_trigger_push"
+    },
+    "run_number": 1,
+    "run_creation_date": "2026-10-28T17:02:24.743215971Z",
+    "duration_in_seconds": 592,
+    "build_seconds_used": 777,
+    "first_successful": false,
+    "expired": false,
+    "links": {
+      "self": {
+        "href": "/rest/1.0/accounts/%7B00000000-0000-4000-8000-00000000000b%7D/repositories/%7B00000000-0000-4000-8000-000000000004%7D/pipelines/%7B00000000-0000-4000-8000-00000000000d%7D"
+      },
+      "steps": {
+        "href": "/rest/1.0/accounts/%7B00000000-0000-4000-8000-00000000000b%7D/repositories/%7B00000000-0000-4000-8000-000000000004%7D/pipelines/%7B00000000-0000-4000-8000-00000000000d%7D/steps"
+      }
+    },
+    "has_variables": false,
+    "labels": {},
+    "type": "pipeline",
+    "_repo": "app"
+  }
+]

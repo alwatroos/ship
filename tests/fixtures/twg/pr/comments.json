@@ -1,0 +1,115 @@
+[
+  {
+    "id": 101,
+    "created_on": "2026-10-02T12:00:00+00:00",
+    "content": {
+      "raw": "General note",
+      "markup": "markdown"
+    },
+    "user": {
+      "display_name": "Carol C",
+      "nickname": "carol",
+      "account_id": "000000:0000-2",
+      "uuid": "{0000-2}",
+      "type": "user"
+    },
+    "deleted": false,
+    "type": "pullrequest_comment"
+  },
+  {
+    "id": 102,
+    "created_on": "2026-10-02T12:00:00+00:00",
+    "content": {
+      "raw": "nit: rename",
+      "markup": "markdown"
+    },
+    "user": {
+      "display_name": "Carol C",
+      "nickname": "carol",
+      "account_id": "000000:0000-2",
+      "uuid": "{0000-2}",
+      "type": "user"
+    },
+    "deleted": false,
+    "type": "pullrequest_comment",
+    "inline": {
+      "path": "src/a.rs",
+      "from": null,
+      "to": 12
+    }
+  },
+  {
+    "id": 103,
+    "created_on": "2026-10-02T12:00:00+00:00",
+    "content": {
+      "raw": "done",
+      "markup": "markdown"
+    },
+    "user": {
+      "display_name": "Carol C",
+      "nickname": "carol",
+      "account_id": "000000:0000-2",
+      "uuid": "{0000-2}",
+      "type": "user"
+    },
+    "deleted": false,
+    "type": "pullrequest_comment",
+    "parent": {
+      "id": 102
+    },
+    "inline": {
+      "path": "src/a.rs",
+      "from": null,
+      "to": 12
+    }
+  },
+  {
+    "id": 104,
+    "created_on": "2026-10-02T12:00:00+00:00",
+    "content": {
+      "raw": "old issue",
+      "markup": "markdown"
+    },
+    "user": {
+      "display_name": "Carol C",
+      "nickname": "carol",
+      "account_id": "000000:0000-2",
+      "uuid": "{0000-2}",
+      "type": "user"
+    },
+    "deleted": false,
+    "type": "pullrequest_comment",
+    "inline": {
+      "path": "src/b.rs",
+      "from": null,
+      "to": 3
+    },
+    "resolution": {
+      "type": "comment_resolution",
+      "user": {
+        "display_name": "Alice A",
+        "nickname": "alice",
+        "account_id": "000000:0000-2",
+        "uuid": "{0000-2}",
+        "type": "user"
+      }
+    }
+  },
+  {
+    "id": 105,
+    "created_on": "2026-10-02T12:00:00+00:00",
+    "content": {
+      "raw": "removed",
+      "markup": "markdown"
+    },
+    "user": {
+      "display_name": "Carol C",
+      "nickname": "carol",
+      "account_id": "000000:0000-2",
+      "uuid": "{0000-2}",
+      "type": "user"
+    },
+    "deleted": true,
+    "type": "pullrequest_comment"
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "path": "docs/guide.md",
+    "scenario": "content",
+    "message": "File modified in both source and destination"
+  },
+  {
+    "path": "src/app.ts",
+    "scenario": "content",
+    "message": "File modified in both source and destination"
+  },
+  {
+    "path": "src/lib/util.test.ts",
+    "scenario": "content",
+    "message": "File modified in both source and destination"
+  }
+]

@@ -1,0 +1,60 @@
+[
+  {
+    "type": "pullrequest",
+    "id": 9,
+    "title": "Add thing",
+    "state": "OPEN",
+    "draft": false,
+    "author": {
+      "display_name": "Alice A",
+      "nickname": "alice",
+      "account_id": "000000:0000-1",
+      "uuid": "{0000-1}",
+      "type": "user"
+    },
+    "source": {
+      "branch": {
+        "name": "feat"
+      }
+    },
+    "destination": {
+      "branch": {
+        "name": "main"
+      }
+    },
+    "links": {
+      "html": {
+        "href": "https://bitbucket.org/team/app/pull-requests/9"
+      }
+    }
+  },
+  {
+    "type": "pullrequest",
+    "id": 8,
+    "title": "Fix other",
+    "state": "OPEN",
+    "draft": false,
+    "author": {
+      "display_name": "Alice A",
+      "nickname": "alice",
+      "account_id": "000000:0000-1",
+      "uuid": "{0000-1}",
+      "type": "user"
+    },
+    "source": {
+      "branch": {
+        "name": "fix"
+      }
+    },
+    "destination": {
+      "branch": {
+        "name": "main"
+      }
+    },
+    "links": {
+      "html": {
+        "href": "https://bitbucket.org/team/app/pull-requests/8"
+      }
+    }
+  }
+]

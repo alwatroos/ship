@@ -1,0 +1,104 @@
+[
+  {
+    "uuid": "{0000-13}",
+    "build_number": 13,
+    "state": {
+      "name": "IN_PROGRESS",
+      "type": "pipeline_state"
+    },
+    "target": {
+      "type": "pipeline_pullrequest_target",
+      "selector": {
+        "type": "custom",
+        "pattern": "deploy"
+      },
+      "commit": {
+        "hash": "aaaaaaaaaaaa1111111111111111111111111111"
+      }
+    }
+  },
+  {
+    "uuid": "{0000-12}",
+    "build_number": 12,
+    "state": {
+      "name": "COMPLETED",
+      "type": "pipeline_state",
+      "result": {
+        "name": "SUCCESSFUL"
+      }
+    },
+    "target": {
+      "type": "pipeline_pullrequest_target",
+      "selector": {
+        "type": "custom",
+        "pattern": "build"
+      },
+      "commit": {
+        "hash": "aaaaaaaaaaaa1111111111111111111111111111"
+      }
+    }
+  },
+  {
+    "uuid": "{0000-11}",
+    "build_number": 11,
+    "state": {
+      "name": "COMPLETED",
+      "type": "pipeline_state",
+      "result": {
+        "name": "FAILED"
+      }
+    },
+    "target": {
+      "type": "pipeline_pullrequest_target",
+      "selector": {
+        "type": "custom",
+        "pattern": "test"
+      },
+      "commit": {
+        "hash": "aaaaaaaaaaaa1111111111111111111111111111"
+      }
+    }
+  },
+  {
+    "uuid": "{0000-10}",
+    "build_number": 10,
+    "state": {
+      "name": "COMPLETED",
+      "type": "pipeline_state",
+      "result": {
+        "name": "SUCCESSFUL"
+      }
+    },
+    "target": {
+      "type": "pipeline_pullrequest_target",
+      "selector": {
+        "type": "custom",
+        "pattern": "test"
+      },
+      "commit": {
+        "hash": "aaaaaaaaaaaa1111111111111111111111111111"
+      }
+    }
+  },
+  {
+    "uuid": "{0000-9}",
+    "build_number": 9,
+    "state": {
+      "name": "COMPLETED",
+      "type": "pipeline_state",
+      "result": {
+        "name": "FAILED"
+      }
+    },
+    "target": {
+      "type": "pipeline_pullrequest_target",
+      "selector": {
+        "type": "custom",
+        "pattern": "build"
+      },
+      "commit": {
+        "hash": "bbbbbbbbbbbb2222222222222222222222222222"
+      }
+    }
+  }
+]

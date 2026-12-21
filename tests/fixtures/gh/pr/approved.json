@@ -1,0 +1,23 @@
+{
+  "headRefOid": "aaaaaaaaaaaa1111111111111111111111111111",
+  "reviews": [
+    {
+      "author": {
+        "login": "me"
+      },
+      "state": "CHANGES_REQUESTED",
+      "commit": {
+        "oid": "old"
+      }
+    },
+    {
+      "author": {
+        "login": "me"
+      },
+      "state": "APPROVED",
+      "commit": {
+        "oid": "aaaaaaaaaaaa1111111111111111111111111111"
+      }
+    }
+  ]
+}
