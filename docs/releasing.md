@@ -30,9 +30,10 @@ Tag release then:
 2. runs `cargo fmt --check`, clippy with `-D warnings`, the tests and the version script tests;
 3. computes the next version and fails if the tag already exists;
 4. bumps `Cargo.toml` and `Cargo.lock` and checks that nothing else changed;
-5. commits `chore(release): vX.Y.Z`, creates the tag and pushes both to `main` atomically;
-6. dispatches `release.yml` on the tag. A push made with `GITHUB_TOKEN` does not start the tag
-   trigger, so the dispatch is explicit.
+5. commits `chore(release): vX.Y.Z`, creates the tag and pushes both to `main` atomically over SSH
+   with the deploy key of the `tag-release` environment;
+6. waits up to 60 seconds for the Release run that the tag push starts. Only if none appears does it
+   dispatch `release.yml` on the tag itself.
 
 ## What release.yml does on a tag
 
@@ -69,13 +70,43 @@ A pull request that touches the release workflows, `.github/scripts/release/**`,
 and packages all six targets and writes the checksums, but never signs and never publishes. Running
 the workflow manually on a branch does the same.
 
-## Branch protection
+## Rulesets and the deploy key
 
-If `main` is protected, let `github-actions[bot]` bypass it, because Tag
-release pushes the version commit straight to `main`.
+- The ruleset on `main` requires a pull request and the required checks, blocks deletion and force
+  pushes, and lets only deploy keys bypass it.
+- The ruleset on `v*` tags restricts creation, update and deletion. Deploy keys and repository
+  admins can bypass it.
+- Tag release pushes with a deploy key because `GITHUB_TOKEN` cannot be a bypass actor on a personal
+  repository.
+- The key lives in the `tag-release` environment, which deploys from `main` only, as the secret
+  `TAG_RELEASE_DEPLOY_KEY`. The deploy key on the repository is titled `Tag release workflow`.
+
+### Rotating the deploy key
+
+Never print the private key, pass it as an argument or use `set -x`. With `R=owner/repo`:
+
+1. Create a key in a temporary directory and register it:
+
+   ```sh
+   tmp=$(mktemp -d) && trap 'rm -rf "$tmp"' EXIT
+   ssh-keygen -q -t ed25519 -N '' -C 'tag-release-workflow' -f "$tmp/key"
+   gh repo deploy-key add "$tmp/key.pub" --repo "$R" --title "Tag release workflow" --allow-write
+   gh secret set TAG_RELEASE_DEPLOY_KEY --repo "$R" --env tag-release < "$tmp/key"
+   rm -rf "$tmp"
+   ```
+
+2. Run `gh repo deploy-key list --repo "$R"` and note the id of the old key.
+3. Run `gh repo deploy-key delete <old id> --repo "$R"`.
+4. Check that the temporary directory is gone, then run Tag release.
+
+If GitHub rotates its SSH host key, the push fails closed. Update `GITHUB_HOST_KEY` in
+`tag-release.yml` from `gh api meta --jq '.ssh_keys[]'` after checking the fingerprint against
+GitHub's documentation.
 
 ## If a release fails
 
 Fix the cause, delete the draft release and the tag (`git push --delete origin vX.Y.Z`) when the tag
 was never published, and run Tag release again. Never move a tag that has a published release; cut a
 new version instead.
+
+Only a repository admin can delete a `v*` tag, because of the tag ruleset.
