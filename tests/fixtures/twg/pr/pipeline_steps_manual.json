@@ -1,0 +1,41 @@
+{
+  "data": {
+    "pipeline": {
+      "type": "pipeline",
+      "uuid": "{0000-13}",
+      "build_number": 13,
+      "state": {
+        "name": "IN_PROGRESS",
+        "type": "pipeline_state_in_progress",
+        "stage": { "name": "RUNNING", "type": "pipeline_state_in_progress_running" }
+      },
+      "trigger": { "name": "PUSH", "type": "pipeline_trigger_push" }
+    },
+    "steps": [
+      {
+        "type": "pipeline_step",
+        "name": "build",
+        "trigger": { "type": "pipeline_step_trigger_automatic" },
+        "state": { "name": "COMPLETED", "type": "pipeline_step_state_completed", "result": { "name": "SUCCESSFUL" } }
+      },
+      {
+        "type": "pipeline_step",
+        "name": "test",
+        "trigger": { "type": "pipeline_step_trigger_automatic" },
+        "state": { "name": "COMPLETED", "type": "pipeline_step_state_completed", "result": { "name": "SUCCESSFUL" } }
+      },
+      {
+        "type": "pipeline_step",
+        "name": "deploy-staging",
+        "trigger": { "type": "pipeline_step_trigger_manual" },
+        "state": { "name": "PENDING", "type": "pipeline_step_state_pending" }
+      },
+      {
+        "type": "pipeline_step",
+        "name": "smoke",
+        "trigger": { "type": "pipeline_step_trigger_automatic" },
+        "state": { "name": "PENDING", "type": "pipeline_step_state_pending" }
+      }
+    ]
+  }
+}

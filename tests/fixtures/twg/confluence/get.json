@@ -1,0 +1,42 @@
+{
+  "apiVersion": "v2",
+  "command": "confluence.content.get",
+  "request": {
+    "urlOrId": "1001",
+    "site": "team.atlassian.net",
+    "detail": "full",
+    "contentFormat": "markdown",
+    "includeMetadata": false,
+    "draft": false
+  },
+  "data": {
+    "id": "1001",
+    "type": "page",
+    "title": "Example title",
+    "status": "current",
+    "spaceId": "2001",
+    "snapshotToken": "v:2",
+    "detail": "full",
+    "body": {
+      "format": "markdown",
+      "value": "Example body",
+      "lossyConversion": false
+    },
+    "metadata": {
+      "headerImage": null,
+      "hasSpaceInstructions": false,
+      "totalViews": 6,
+      "authorId": "000000000000000000000000",
+      "version": {
+        "number": 2,
+        "createdAt": "2019-01-11T16:56:52.528Z",
+        "message": "Example text"
+      }
+    }
+  },
+  "meta": {
+    "resourceClass": "entity",
+    "sourceMode": "native",
+    "resourceType": "confluence.content"
+  }
+}

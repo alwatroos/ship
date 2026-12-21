@@ -1,0 +1,11 @@
+{
+  "data": {
+    "steps": [
+      {
+        "name": "Test",
+        "result": "FAILED",
+        "log": "line1\nline2\nline3\nboom"
+      }
+    ]
+  }
+}

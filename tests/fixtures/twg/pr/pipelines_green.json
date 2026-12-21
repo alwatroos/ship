@@ -1,0 +1,23 @@
+[
+  {
+    "uuid": "{0000-12}",
+    "build_number": 12,
+    "state": {
+      "name": "COMPLETED",
+      "type": "pipeline_state",
+      "result": {
+        "name": "SUCCESSFUL"
+      }
+    },
+    "target": {
+      "type": "pipeline_pullrequest_target",
+      "selector": {
+        "type": "custom",
+        "pattern": "build"
+      },
+      "commit": {
+        "hash": "aaaaaaaaaaaa1111111111111111111111111111"
+      }
+    }
+  }
+]

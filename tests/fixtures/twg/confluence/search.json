@@ -1,0 +1,44 @@
+{
+  "apiVersion": "v2",
+  "command": "confluence.search.query",
+  "data": {
+    "results": [
+      {
+        "content": {
+          "id": "1001",
+          "type": "page",
+          "status": "current",
+          "title": "Example title",
+          "_links": {
+            "webui": "/spaces/ENG/pages/1001/T"
+          }
+        },
+        "title": "Example title",
+        "url": "/spaces/ENG/pages/1001/T",
+        "resultGlobalContainer": {
+          "title": "Engineering",
+          "displayUrl": "/spaces/ENG"
+        },
+        "entityType": "content"
+      },
+      {
+        "content": {
+          "id": "1002",
+          "type": "page",
+          "status": "current",
+          "title": "Other title",
+          "_links": {
+            "webui": "/spaces/ENG/pages/1002/T"
+          }
+        },
+        "title": "Other title",
+        "url": "/spaces/ENG/pages/1002/T",
+        "resultGlobalContainer": {
+          "title": "Engineering",
+          "displayUrl": "/spaces/ENG"
+        },
+        "entityType": "content"
+      }
+    ]
+  }
+}

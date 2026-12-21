@@ -1,0 +1,34 @@
+{
+  "apiVersion": "v2",
+  "command": "jira.workitem.transitions",
+  "request": {
+    "idOrKey": "APP-1"
+  },
+  "data": {
+    "transitions": [
+      {
+        "id": "11",
+        "name": "Backlog",
+        "toName": "Backlog",
+        "category": "To Do"
+      },
+      {
+        "id": "171",
+        "name": "Expedite",
+        "toName": "Expedite",
+        "category": "To Do"
+      },
+      {
+        "id": "91",
+        "name": "Intake",
+        "toName": "Intake",
+        "category": "To Do"
+      }
+    ]
+  },
+  "meta": {
+    "resourceClass": "entity",
+    "sourceMode": "rest",
+    "resourceType": "jira.transition"
+  }
+}

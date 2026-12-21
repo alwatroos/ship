@@ -1,0 +1,57 @@
+[
+  {
+    "id": 890600886,
+    "created_on": "2026-10-28T14:11:11.588992+00:00",
+    "updated_on": "2026-10-28T14:11:11.590483+00:00",
+    "content": {
+      "type": "rendered",
+      "raw": "Example text",
+      "markup": "markdown",
+      "html": "Example text"
+    },
+    "user": {
+      "display_name": "Person 1",
+      "links": {
+        "self": {
+          "href": "https://api.bitbucket.org/2.0/users/%7B00000000-0000-4000-8000-000000000002%7D"
+        },
+        "avatar": {
+          "href": "https://secure.gravatar.com/avatar/00000000000000000000000000000000?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FXX-1.png"
+        },
+        "html": {
+          "href": "https://bitbucket.org/%7B00000000-0000-4000-8000-000000000002%7D/"
+        }
+      },
+      "type": "user",
+      "uuid": "{00000000-0000-4000-8000-000000000002}",
+      "account_id": "000000:00000000-0000-4000-8000-000000000002",
+      "nickname": "Person 1"
+    },
+    "deleted": false,
+    "pending": false,
+    "type": "pullrequest_comment",
+    "links": {
+      "self": {
+        "href": "https://api.bitbucket.org/2.0/repositories/team/app/pullrequests/1056/comments/890600886"
+      },
+      "html": {
+        "href": "https://bitbucket.org/team/app/pull-requests/1056/_/diff#comment-890600886"
+      }
+    },
+    "pullrequest": {
+      "type": "pullrequest",
+      "id": 1056,
+      "title": "Example title",
+      "draft": false,
+      "links": {
+        "self": {
+          "href": "https://api.bitbucket.org/2.0/repositories/team/app/pullrequests/1056"
+        },
+        "html": {
+          "href": "https://bitbucket.org/team/app/pull-requests/1056"
+        }
+      },
+      "queued": false
+    }
+  }
+]

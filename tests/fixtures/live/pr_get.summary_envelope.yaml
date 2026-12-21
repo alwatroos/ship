@@ -1,0 +1,41 @@
+output_files:
+  stdout: "/tmp/twg/0000000000/run.AAAAAA/stdout.json"
+  stdout_lines: 463
+  stdout_bytes: 30621
+  compact: "/tmp/twg/0000000000/run.AAAAAA/stdout.compact.json"
+  compact_bytes: 961
+agent_output:
+  summary: "auto"
+  view: "compact"
+  fields: ["id", "title", "links.html.href", "state", "author.display_name", "updated_on", "source.branch.name", "destination.branch.name", "destination.repository.full_name", "_statuses.name", "_statuses.state", "_tasks.state", "_tasks.content.raw", "_commits.hash", "_commits.message", "_commits.date", "_comments.content.raw", "_comments.user.display_name", "_failures.source", "_failures.operation", "_failures.message", "_failures.statusCode"]
+  field_source: "recommended"
+stdout_inline:
+  id: 1057
+  title: "Example title"
+  links:
+    html:
+      href: "https://bitbucket.org/team/app/pull-requests/1057"
+  state: "MERGED"
+  author:
+    display_name: "Person 1"
+  updated_on: "2026-10-28T16:59:09.573378+00:00"
+  source:
+    branch:
+      name: "feature/example"
+  destination:
+    branch:
+      name: "main"
+    repository:
+      full_name: "team/app"
+  _statuses:
+    -
+      name: "Pipeline - default"
+      state: "SUCCESSFUL"
+  _tasks: []
+  _commits:
+    -
+      hash: "0000000000000000000000000000000000000001"
+      message: "Example text"
+      date: "2026-10-28T16:59:06+00:00"
+  _comments: []
+---END---

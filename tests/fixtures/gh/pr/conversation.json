@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "id": "IC_kwDOx",
+      "author": {
+        "login": "bob"
+      },
+      "body": "General note",
+      "createdAt": "2026-10-02T11:00:00Z",
+      "url": "https://github.com/acme/widgets/pull/9#issuecomment-5001"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "PRR_1",
+      "author": {
+        "login": "carol"
+      },
+      "body": "Please fix",
+      "state": "CHANGES_REQUESTED",
+      "submittedAt": "2026-10-02T12:00:00Z",
+      "commit": {
+        "oid": "aaaaaaaaaaaa1111111111111111111111111111"
+      }
+    },
+    {
+      "id": "PRR_2",
+      "author": {
+        "login": "carol"
+      },
+      "body": "",
+      "state": "COMMENTED",
+      "submittedAt": "2026-10-02T12:00:00Z",
+      "commit": {
+        "oid": "aaaaaaaaaaaa1111111111111111111111111111"
+      }
+    }
+  ]
+}

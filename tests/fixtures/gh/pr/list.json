@@ -1,0 +1,26 @@
+[
+  {
+    "number": 9,
+    "title": "Add thing",
+    "state": "OPEN",
+    "isDraft": false,
+    "author": {
+      "login": "alice"
+    },
+    "headRefName": "feat",
+    "baseRefName": "main",
+    "url": "https://github.com/acme/widgets/pull/9"
+  },
+  {
+    "number": 8,
+    "title": "Fix other",
+    "state": "OPEN",
+    "isDraft": false,
+    "author": {
+      "login": "alice"
+    },
+    "headRefName": "fix",
+    "baseRefName": "main",
+    "url": "https://github.com/acme/widgets/pull/8"
+  }
+]

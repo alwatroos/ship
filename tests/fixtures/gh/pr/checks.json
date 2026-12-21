@@ -1,0 +1,32 @@
+{
+  "headRefOid": "aaaaaaaaaaaa1111111111111111111111111111",
+  "statusCheckRollup": [
+    {
+      "__typename": "CheckRun",
+      "name": "build",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/acme/widgets/actions/runs/111/job/5"
+    },
+    {
+      "__typename": "CheckRun",
+      "name": "test",
+      "status": "COMPLETED",
+      "conclusion": "FAILURE",
+      "detailsUrl": "https://github.com/acme/widgets/actions/runs/222/job/6"
+    },
+    {
+      "__typename": "CheckRun",
+      "name": "lint",
+      "status": "IN_PROGRESS",
+      "conclusion": null,
+      "detailsUrl": "https://github.com/acme/widgets/actions/runs/333/job/7"
+    },
+    {
+      "__typename": "StatusContext",
+      "context": "ci/external",
+      "state": "SUCCESS",
+      "targetUrl": "https://ci.example.com/1"
+    }
+  ]
+}

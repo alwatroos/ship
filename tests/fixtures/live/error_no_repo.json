@@ -1,0 +1,13 @@
+{
+  "ok": false,
+  "error": {
+    "code": "TWG_COMMAND_INPUT_VALIDATION_ERROR",
+    "kind": "twg_command_input_validation_error",
+    "message": "Could not determine Bitbucket repository. Retry with --repo workspace/repo, replacing the example with your target. A https://bitbucket.org/workspace/repo URL or a local Bitbucket git remote is also accepted.",
+    "statusCode": 400,
+    "retry": {
+      "recommended": false,
+      "guidance": "do_not_retry_unchanged"
+    }
+  }
+}
