@@ -1,0 +1,28 @@
+name: Feature request
+description: Suggest a new command, flag or behaviour
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What are you trying to do, and what is in the way?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: The command, flag or output you would like, with an example.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives
+      description: What you do today, and other designs you considered.
+  - type: dropdown
+    id: forge
+    attributes:
+      label: Forge
+      options: [GitHub, Bitbucket, Jira, Confluence, All or not applicable]
