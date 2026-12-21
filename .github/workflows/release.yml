@@ -1,6 +1,6 @@
 name: Release
 
-# Release pipeline for the ship CLI. A `v*` tag publishes a GitHub release with six archives and one SHA256SUMS.
+# Release pipeline for the ship CLI. A `vX.Y.Z` tag (optional suffix) publishes a GitHub release with six archives and one SHA256SUMS.
 #
 # - Pull request touching a release file: the dry run. It builds, smoke-tests and packages all six targets and writes
 #   the checksums. It never signs and never publishes.

@@ -22,7 +22,7 @@ Open Actions, choose **Tag release**, run it on `main` and fill the inputs:
 | `version` | optional exact version such as `1.0.0` or `1.0.0-rc.1`; it wins over `bump` and must be greater than the current version |
 
 The first run from `0.1.0` gives `0.1.1`, or the exact version you choose. To publish `0.1.0` itself,
-push a `v0.1.0` tag by hand instead; `release.yml` runs on any `v*` tag.
+push a `v0.1.0` tag by hand instead; `release.yml` runs on any `vX.Y.Z` tag, with an optional suffix such as `v1.0.0-rc.1`.
 
 Tag release then:
 
@@ -53,7 +53,7 @@ A tag with a `-` in it (`v1.0.0-rc.1`) is published as a prerelease.
 
 ## macOS signing
 
-The `sign-macos` job runs in the `release` environment, which deploys only from `v*` tags. It reads
+The `sign-macos` job runs in the `release` environment, which deploys only from release tags (`vX.Y.Z`). It reads
 five secrets from that environment (names only; never print or commit the values):
 
 - `APPLE_CERTIFICATE_P12_BASE64`
@@ -71,7 +71,7 @@ the workflow manually on a branch does the same.
 
 ## Branch protection
 
-`main` has no branch protection. If you add it, let `github-actions[bot]` bypass it, because Tag
+If `main` is protected, let `github-actions[bot]` bypass it, because Tag
 release pushes the version commit straight to `main`.
 
 ## If a release fails
