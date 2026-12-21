@@ -740,8 +740,8 @@ pub fn default_toml() -> String {
          # host/owner/repo patterns (`*` matches anything): for example\n\
          # repos = [\"github.com/acme/*\", \"bitbucket.org/team/app\"]. Empty means\n\
          # any repository; a PR outside the list is refused with STATE: NOT_ALLOWED.\n\
-         # The installer copies the list into the Claude Code auto mode settings\n\
-         # as the repositories the classifier may let ship merge in.\n\n{defaults}"
+         # A tool that writes the Claude Code auto mode settings can copy the\n\
+         # list there as the repositories the classifier may let ship merge in.\n\n{defaults}"
     )
 }
 

@@ -361,7 +361,7 @@ fn doctor_reports_the_setup_and_always_exits_0() {
     .unwrap();
 
     // Nothing configured in Claude Code yet: the allow rule and the auto mode
-    // entries are missing, and the fixes name the installer.
+    // entries are missing, and the fixes say what to add.
     let mut cmd = Command::new(env!("CARGO_BIN_EXE_ship"));
     cmd.args(["--json", "doctor"]).current_dir(&sb.work);
     sb.env(&mut cmd);
@@ -383,6 +383,10 @@ fn doctor_reports_the_setup_and_always_exits_0() {
         .unwrap()
         .contains("Bash(ship:*)"));
     assert_eq!(check("auto mode entries")["ok"], false);
+    assert!(check("auto mode entries")["fix"]
+        .as_str()
+        .unwrap()
+        .contains("ship (forge workflow CLI)"));
     assert_eq!(check("verb ship push")["ok"], true);
     assert!(check("verb ship push")["detail"]
         .as_str()
@@ -400,10 +404,10 @@ fn doctor_reports_the_setup_and_always_exits_0() {
     // The sandbox remote is a local path, so the repository check reports it.
     assert_eq!(check("repository")["ok"], false);
 
-    // Configured the way the installer leaves it: everything but PATH is fine.
+    // Configured with the allow rule and both auto mode entries: everything but PATH is fine.
     fs::write(
         claude.join("settings.json"),
-        r#"{"permissions":{"allow":["Bash(ship:*)"]},"autoMode":{"environment":["$defaults","Org-specific CLIs: ship (ai-agents) …"],"allow":["$defaults","ship (ai-agents): …"]}}"#,
+        r#"{"permissions":{"allow":["Bash(ship:*)"]},"autoMode":{"environment":["$defaults","Trusted CLIs: ship (forge workflow CLI) …"],"allow":["$defaults","ship (forge workflow CLI): …"]}}"#,
     )
     .unwrap();
     let mut cmd = Command::new(env!("CARGO_BIN_EXE_ship"));

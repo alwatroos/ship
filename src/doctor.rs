@@ -15,8 +15,8 @@
 //! - `gh` (and `twg`, for Bitbucket) are installed.
 //! - A Claude Code settings file carries the `Bash(ship:*)` allow rule, and no
 //!   `deny`/`ask` rule names `ship`.
-//! - `~/.claude/settings.json` carries the auto mode entries the installer
-//!   writes, so a `ship` command that does reach the classifier (project
+//! - `~/.claude/settings.json` carries the auto mode entries described in
+//!   docs/claude-code.md, so a `ship` command that does reach the classifier (project
 //!   settings not trusted yet, `autoMode.classifyAllShell`, a command written
 //!   another way) is read as the user's approved delivery tool rather than an
 //!   unknown binary merging pull requests.
@@ -37,9 +37,9 @@ use std::path::{Path, PathBuf};
 mod verbs;
 use verbs::Rule;
 
-/// Every auto mode entry the installer writes carries this text, so the
-/// entries can be recognised here and removed again on uninstall.
-pub const AUTO_MODE_MARKER: &str = "ship (ai-agents)";
+/// Every auto mode entry for ship carries this text (see docs/claude-code.md),
+/// so the entries can be recognised here.
+pub const AUTO_MODE_MARKER: &str = "ship (forge workflow CLI)";
 
 /// The spellings of the allow rule Claude Code accepts for "`ship` with any
 /// arguments" (the `:*` suffix and a trailing ` *` are equivalent).
@@ -324,14 +324,14 @@ pub fn run(git: &Git, cfg: &Config) -> Report {
                         "{} has no `{AUTO_MODE_MARKER}` entries under autoMode.environment/allow",
                         display(path)
                     ),
-                    "add the `ship (ai-agents)` entries to autoMode.environment and autoMode.allow of the user settings (the agent installer writes them) — the classifier reads autoMode from the user settings only, never from a project's .claude/settings.json",
+                    format!("add entries containing `{AUTO_MODE_MARKER}` to autoMode.environment and autoMode.allow of the user settings (see docs/claude-code.md in the ship repository) — the classifier reads autoMode from the user settings only, never from a project's .claude/settings.json"),
                 );
             }
         }
         (Some(path), None) => checks.fix(
             "auto mode entries",
             format!("{} does not exist", display(path)),
-            "create it with \"Bash(ship:*)\" under permissions.allow and the `ship (ai-agents)` entries under autoMode.environment and autoMode.allow (the agent installer writes them)",
+            format!("create it with \"Bash(ship:*)\" under permissions.allow and entries containing `{AUTO_MODE_MARKER}` under autoMode.environment and autoMode.allow (see docs/claude-code.md in the ship repository)"),
         ),
         (None, _) => checks.fix(
             "auto mode entries",
@@ -347,7 +347,7 @@ pub fn run(git: &Git, cfg: &Config) -> Report {
     if cfg.merge.repos.is_empty() {
         checks.ok(
             "merge repos",
-            format!("[merge].repos is empty in {config_path} — ship pr merge is allowed in any repository; list yours (e.g. \"github.com/acme/*\") to scope unattended merges and re-run the installer"),
+            format!("[merge].repos is empty in {config_path} — ship pr merge is allowed in any repository; list yours (e.g. \"github.com/acme/*\") to scope unattended merges, and name them in the auto mode allow entry"),
         );
     } else {
         checks.ok(
@@ -365,7 +365,7 @@ pub fn run(git: &Git, cfg: &Config) -> Report {
                     checks.fix(
                         "repository",
                         format!("{name} is not on [merge].repos"),
-                        format!("add \"{name}\" (or a pattern covering it) to [merge].repos in {config_path} and re-run the agent installer so the auto mode entries name it too"),
+                        format!("add \"{name}\" (or a pattern covering it) to [merge].repos in {config_path} and name it in the auto mode allow entry too"),
                     );
                 }
             }
@@ -397,7 +397,7 @@ mod tests {
     fn rules_and_entries_are_read_from_the_right_keys() {
         let settings = json!({
             "permissions": {"allow": ["Read", "Bash(ship:*)"], "deny": ["Bash(rm -rf *)"]},
-            "autoMode": {"environment": ["$defaults", "Org-specific CLIs: ship (ai-agents) …"], "classifyAllShell": true}
+            "autoMode": {"environment": ["$defaults", "Trusted CLIs: ship (forge workflow CLI) …"], "classifyAllShell": true}
         });
         assert_eq!(rules(&settings, "allow"), vec!["Read", "Bash(ship:*)"]);
         assert_eq!(rules(&settings, "ask"), Vec::<String>::new());

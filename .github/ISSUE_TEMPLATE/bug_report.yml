@@ -1,0 +1,55 @@
+name: Bug report
+description: Something in ship does not work as documented
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Remove tokens, private repository names, hosts and e-mail addresses from everything you paste.
+        Report security problems privately, not here (see SECURITY.md).
+  - type: input
+    id: version
+    attributes:
+      label: ship version
+      description: Output of `ship --version`.
+      placeholder: ship 0.1.0
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options: [macOS, Linux, Windows]
+    validations:
+      required: true
+  - type: dropdown
+    id: forge
+    attributes:
+      label: Forge
+      options: [GitHub, Bitbucket, Jira, Confluence, None or not applicable]
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command
+      description: The exact command you ran.
+      render: sh
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output
+      description: What happened. Re-run with `--json` and paste the output, and say what you expected.
+      render: json
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: ship doctor output
+      description: Output of `ship doctor`.
+      render: text
+    validations:
+      required: true
