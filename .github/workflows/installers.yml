@@ -40,7 +40,8 @@ jobs:
       - name: Build the fake release trees
         run: |
           set -eu
-          target="$(rustc -vV | sed -n 's/^host: //p')"
+          # install.sh always asks for the musl build on Linux; name the fake archive to match.
+          target="$(rustc -vV | sed -n 's/^host: //p' | sed 's/-linux-gnu$/-linux-musl/')"
           binary=target/debug/ship
           if [ "$RUNNER_OS" = "Windows" ]; then binary=target/debug/ship.exe; fi
           fake=.github/scripts/installers/fake-release.sh
