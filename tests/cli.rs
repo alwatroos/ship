@@ -1185,3 +1185,14 @@ fn push_measures_the_branch_not_a_tag_of_the_same_name() {
         stderr(&out)
     );
 }
+
+#[test]
+fn version_flag_prints_the_crate_version() {
+    let sb = Sandbox::new();
+    let out = sb.ship(&["--version"]);
+    assert_eq!(code(&out), 0, "{}", stderr(&out));
+    assert_eq!(
+        stdout(&out),
+        format!("ship {}\n", env!("CARGO_PKG_VERSION"))
+    );
+}

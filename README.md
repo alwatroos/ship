@@ -12,6 +12,23 @@ stable exit codes.
 - `gh` (GitHub CLI), for GitHub repositories
 - `twg` (Atlassian CLI), optional, for Bitbucket, Jira and Confluence
 
+## Install
+
+macOS and Linux:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/alwatroos/ship/main/install.sh | sh
+```
+
+Windows (PowerShell):
+
+```powershell
+irm https://raw.githubusercontent.com/alwatroos/ship/main/install.ps1 | iex
+```
+
+Set `SHIP_VERSION` to pin a version and `SHIP_INSTALL_DIR` to change the
+install directory. Run `install.sh --help` for all options.
+
 ## Build from source
 
 ```sh
