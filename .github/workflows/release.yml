@@ -6,8 +6,8 @@ name: Release
 #   the checksums. It never signs and never publishes.
 # - workflow_dispatch on a branch: the same dry run. It needs this file on the default branch.
 # - Tag `vX.Y.Z` (a tag push, or a workflow_dispatch on the tag ref): the full run, then `publish` creates the release.
-#   "Tag release" pushes the tag with GITHUB_TOKEN, which does not trigger the tag push, so it dispatches this
-#   workflow on the tag instead. The tag is derived from GITHUB_REF in the `mode` job and checked against Cargo.toml.
+#   "Tag release" pushes the tag with a deploy key, so the tag push triggers this workflow; workflow_dispatch is
+#   only a manual re-run. The tag is derived from GITHUB_REF in the `mode` job and checked against Cargo.toml.
 # - `sign-macos` runs on tag runs only, in the environment `release`. It re-signs (Developer ID, hardened runtime)
 #   and notarizes the two macOS archives and replaces the unsigned `dist-*-apple-darwin` artifacts. With a secret
 #   missing the job fails: there is no unsigned fallback.

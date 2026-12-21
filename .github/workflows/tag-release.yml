@@ -3,11 +3,11 @@ name: Tag release
 # One-click release. The owner runs Actions -> Tag release on `main` and picks the bump (patch by default) or an
 # exact version. The workflow checks the head of main (fmt, clippy, tests, script tests), bumps the version in
 # Cargo.toml and Cargo.lock, commits "chore(release): vX.Y.Z" to main, pushes the tag `vX.Y.Z` in the same atomic
-# push and dispatches `release.yml` on that tag, which builds, signs, notarizes and publishes the GitHub Release.
+# push. That tag push starts `release.yml`, which builds, signs, notarizes and publishes the GitHub Release.
 #
 # The commit and the tag are pushed over SSH with the deploy key from the `tag-release` environment, because the
 # `main` and `v*` rulesets let only deploy keys bypass them. That push starts `release.yml` through its tag
-# trigger; the dispatch is a fallback used only when no such run appears.
+# trigger alone; this workflow neither dispatches nor waits for it and prints the links to follow the run.
 #
 # Every input reaches a script through `env:` only; no expression is interpolated into a `run:` script.
 on:
@@ -39,7 +39,6 @@ jobs:
     environment: tag-release
     permissions:
       contents: read
-      actions: write
     steps:
       - name: Only on main
         env:
@@ -121,24 +120,12 @@ jobs:
           GIT_SSH_COMMAND="ssh -i $key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$hosts" \
             git push --atomic "git@github.com:${GITHUB_REPOSITORY}.git" HEAD:main "refs/tags/v$NEXT"
 
-      - name: Dispatch Release if the tag push did not start it
+      - name: Print where to follow the Release
         env:
           NEXT: ${{ steps.next.outputs.version }}
-          GH_TOKEN: ${{ github.token }}
         run: |
-          id=""
-          for _ in $(seq 12); do
-            id=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow release.yml --event push --branch "v$NEXT" --limit 1 --json databaseId --jq '.[0].databaseId // empty')
-            [ -n "$id" ] && break
-            sleep 5
-          done
-          if [ -n "$id" ]; then
-            url="https://github.com/$GITHUB_REPOSITORY/actions/runs/$id"
-          else
-            gh workflow run release.yml --repo "$GITHUB_REPOSITORY" --ref "v$NEXT"
-            url="https://github.com/$GITHUB_REPOSITORY/actions/workflows/release.yml"
-          fi
           {
             echo "## Tag release v$NEXT"
-            echo "Release run: $url"
-          } >>"$GITHUB_STEP_SUMMARY"
+            echo "Tag: https://github.com/$GITHUB_REPOSITORY/releases/tag/v$NEXT"
+            echo "Release runs: https://github.com/$GITHUB_REPOSITORY/actions/workflows/release.yml"
+          } | tee -a "$GITHUB_STEP_SUMMARY"

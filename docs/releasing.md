@@ -32,8 +32,9 @@ Tag release then:
 4. bumps `Cargo.toml` and `Cargo.lock` and checks that nothing else changed;
 5. commits `chore(release): vX.Y.Z`, creates the tag and pushes both to `main` atomically over SSH
    with the deploy key of the `tag-release` environment;
-6. waits up to 60 seconds for the Release run that the tag push starts. Only if none appears does it
-   dispatch `release.yml` on the tag itself.
+6. prints the link to the tag and to the Release runs list in the log and the job summary. It does not
+   dispatch or wait for `release.yml`: the tag push starts it through its `push: tags` trigger. If a Release
+   run needs repeating, start `release.yml` by hand (Actions, Release, Run workflow) on the tag.
 
 ## What release.yml does on a tag
 

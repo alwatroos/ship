@@ -8,7 +8,7 @@ The workflows live in `.github/workflows/`. The release guide for maintainers is
 | `ci.yml` | push to `main`, pull requests | fmt, clippy and tests on Ubuntu, macOS and Windows; shellcheck of the scripts; PSScriptAnalyzer of the PowerShell scripts |
 | `installers.yml` | push to `main`, pull requests | tests `install.sh` and `install.ps1` against a fake release served locally |
 | `release.yml` | `vX.Y.Z` tags (optional suffix), manual dispatch, pull requests touching release files | builds six targets, signs and notarizes macOS, writes `SHA256SUMS`, publishes the release |
-| `tag-release.yml` | manual dispatch on `main` | checks, bumps the version, pushes the commit and the tag over SSH with a deploy key, dispatches `release.yml` only as a fallback |
+| `tag-release.yml` | manual dispatch on `main` | checks, bumps the version, pushes the commit and the tag over SSH with a deploy key, prints the tag and Release runs links (the tag push starts `release.yml`; no dispatch) |
 
 ## Rules
 
